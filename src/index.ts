@@ -11,20 +11,25 @@ if (require('electron-squirrel-startup')) {
 }
 
 const createWindow = (): void => {
+  const preload = process.env.E2E_PRELOAD_PATH ?? MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY;
+  const rendererUrl = process.env.E2E_RENDERER_URL ?? MAIN_WINDOW_WEBPACK_ENTRY;
+
   // Create the browser window.
   const mainWindow = new BrowserWindow({
     height: 600,
     width: 800,
     webPreferences: {
-      preload: MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY,
+      preload,
     },
   });
 
   // and load the index.html of the app.
-  mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
+  mainWindow.loadURL(rendererUrl);
 
-  // Open the DevTools.
-  mainWindow.webContents.openDevTools();
+  if (!app.isPackaged && process.env.E2E_RENDERER_URL === undefined) {
+    // Keep DevTools in local development, but disable during automated tests.
+    mainWindow.webContents.openDevTools();
+  }
 };
 
 // This method will be called when Electron has finished

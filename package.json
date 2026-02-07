@@ -10,7 +10,9 @@
     "package": "electron-forge package",
     "make": "electron-forge make",
     "publish": "electron-forge publish",
-    "lint": "eslint --ext .ts,.tsx ."
+    "lint": "eslint --ext .ts,.tsx .",
+    "test:e2e": "playwright test -c playwright.e2e.config.ts",
+    "test:e2e:headed": "playwright test -c playwright.e2e.config.ts --headed"
   },
   "keywords": [],
   "author": {
@@ -33,6 +35,7 @@
     "@typescript-eslint/eslint-plugin": "^5.62.0",
     "@typescript-eslint/parser": "^5.62.0",
     "@vercel/webpack-asset-relocator-loader": "^1.7.3",
+    "@playwright/test": "^1.56.1",
     "css-loader": "^6.11.0",
     "electron": "40.2.1",
     "eslint": "^8.57.1",
