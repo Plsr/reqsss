@@ -33,6 +33,13 @@ test('loads the main window', async () => {
   try {
     const window = await electronApp.firstWindow();
     await expect(window.getByRole('heading', { name: 'Electron + React + TypeScript' })).toBeVisible();
+    const urlInput = window.getByLabel('URL');
+    await urlInput.fill('https://jsonplaceholder.typicode.com/posts/1');
+    await window.getByRole('button', { name: 'Send GET' }).click();
+    await expect(window.getByTestId('response-output')).toContainText('"id": 1');
+    await expect(window.getByTestId('response-output')).toContainText('"title"');
+    await expect(window.getByTestId('response-output')).toContainText('"body"');
+    await expect(window.getByTestId('response-output')).toContainText('"userId": 1');
   } finally {
     await electronApp.close();
     fs.rmSync(tempHtmlPath, { force: true });
